@@ -75,20 +75,19 @@ fn print_qr(vid: u16, pid: u16, passcode: u32, discriminator: u16, file: Option<
     let code = do_print_qr(vid, pid, passcode, discriminator)?;
     match file {
         Some(f) => {
-            Regex::new(r"^.*\.png$")
-                .unwrap()
-                .is_match(&f).then_some(())
-                .unwrap_or_else(|| panic!("expected file path *.png, but got {}", &f));
+            if !Regex::new(r"^.*\.png$").unwrap().is_match(&f) {
+                panic!("expected file path *.png, but got {}", f);
+            }
 
             OpenOptions::new()
                 .create(true)
                 .write(true)
                 .truncate(true)
                 .open(&f)
-                .unwrap_or_else(|_| panic!("failed to open the file {}", &f));
+                .unwrap_or_else(|_| panic!("failed to open the file {}", f));
 
             let image = code.render::<Luma<u8>>().build();
-            image.save(&f).unwrap_or_else(|_| panic!("failed to save the file {}", &f));
+            image.save(&f).unwrap_or_else(|_| panic!("failed to save the file {}", f));
         },
         None => {
             let image = code
