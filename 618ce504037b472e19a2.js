@@ -222,7 +222,7 @@ async function __wbg_init_once(module_or_path) {
 /* 2 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-module.exports = __webpack_require__.p + "bf31f6a5ac0000ac1346.wasm";
+module.exports = __webpack_require__.p + "03c92c57fb3b38e4ea35.wasm";
 
 /***/ }),
 /* 3 */
