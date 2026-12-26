@@ -13,10 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: dtolnay/rust-toolchain@master
-      with:
-        toolchain: 1.85.1
-        components: clippy
+    - name: install Rust (rust-toolchain.toml)
+      run: rustup toolchain install
     - name: cargo build
       run: cargo build --verbose
     - name: cargo clippy
@@ -40,11 +38,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: dtolnay/rust-toolchain@master
-      with:
-        toolchain: 1.85.1
-        target: wasm32-unknown-unknown
-        override: true
+    - name: install Rust (rust-toolchain.toml)
+      run: rustup toolchain install
     - name: Install wasm-pack
       run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
     - run: wasm-pack build --target web --no-typescript
