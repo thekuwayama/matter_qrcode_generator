@@ -15,7 +15,7 @@ jobs:
         version: latest
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: "22"
+        node-version-file: .node-version
     - run: npm install
       working-directory: ./matter_qrcode_generator_wasm
     - run: npm run build
