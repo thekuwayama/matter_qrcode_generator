@@ -21,7 +21,7 @@ export default defineConfig([{
         html,
     },
 
-    files: ["www/*.js", "www/*.html"],
+    files: ["www/**/*.js", "www/**/*.html"],
 
     languageOptions: {
         globals: {
